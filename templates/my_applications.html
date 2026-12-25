@@ -11,7 +11,7 @@
   <header style="padding: 16px 20px; border-bottom: 1px solid rgba(0, 212, 232, 0.15); display: flex; justify-content: space-between; align-items: center;">
     <h1 style="font-family: 'Orbitron', sans-serif; color: var(--primary, #00d4e8); font-size: 1.3rem; margin: 0;">MY APPLICATIONS</h1>
     <div style="display:flex; align-items:center; gap:14px;">
-      <a href="/partner" class="btn-primary" style="text-decoration:none; padding:10px 18px; font-size:0.85rem; border-radius:var(--radius-sm);">BACK TO DASHBOARD</a>
+      <a href="/partner" class="btn-primary" style="text-decoration:none; padding:10px 22px; font-size:0.85rem; border-radius:var(--radius-pill, 9999px);">BACK TO DASHBOARD</a>
       <div class="profile-dropdown">
         <div class="profile-circle" onclick="toggleDropdown()" style="width: 40px; height: 40px; background: var(--primary); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer;">
           {{ session.get('name', 'U')[0] | upper }}
@@ -83,7 +83,6 @@
       }
     }
 
-    // --- REUSABLE PAGINATION LOGIC ---
     function initPagination(containerId, itemClass) {
         const container = document.getElementById(containerId);
         if (!container) return;

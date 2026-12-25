@@ -19,19 +19,18 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            /* Subtle glowing background like the dashboard */
+            
             background-image: radial-gradient(circle at 50% 50%, rgba(0, 242, 255, 0.05) 0%, transparent 60%);
         }
 
-        /* --- REGISTRATION BOX --- */
         .register-box {
             background: var(--panel-bg);
             border: 1px solid rgba(0, 242, 255, 0.2);
             backdrop-filter: blur(10px);
             padding: 40px;
             width: 380px;
-            border-radius: 12px;
-            box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+            border-radius: var(--radius, 22px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
 
         .header h2 {
@@ -49,10 +48,9 @@
             margin: 0 auto 30px auto;
         }
 
-        /* --- LINKS & ERRORS --- */
         .login-link {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 24px;
             font-size: 0.9rem;
             letter-spacing: 1px;
         }
@@ -60,12 +58,20 @@
         .login-link a {
             color: var(--text-main);
             text-decoration: none;
-            transition: 0.3s ease;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill, 9999px);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s ease;
+            display: inline-block;
         }
 
         .login-link a:hover {
             color: var(--primary);
-            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+            border-color: var(--primary);
+            background: rgba(0, 212, 232, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0, 212, 232, 0.25);
         }
     </style>
 </head>
@@ -129,7 +135,7 @@
     </div>
 
     <script>
-        // Toggles password visibility
+        
         function togglePassword() {
             const pass = document.getElementById("password");
             pass.type = pass.type === "password" ? "text" : "password";

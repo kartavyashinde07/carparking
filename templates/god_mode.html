@@ -24,8 +24,9 @@
             background: var(--panel-bg); 
             border: 1px solid var(--primary); 
             padding: 30px; 
-            border-radius: 12px; 
+            border-radius: 22px; 
             backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
 
         h2 {
@@ -43,37 +44,43 @@
             background: rgba(255, 0, 85, 0.1); 
             color: var(--accent); 
             border: 1px solid var(--accent); 
-            padding: 8px 15px; 
+            padding: 6px 16px; 
             text-decoration: none;
             cursor: pointer; 
-            border-radius: 4px;
+            border-radius: 9999px;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
-            transition: 0.3s;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: inline-block;
         }
         
         .btn-block:hover {
             background: var(--accent);
             color: white;
-            box-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 0, 85, 0.4);
         }
 
         .btn-verify { 
             background: rgba(0, 242, 255, 0.1); 
             color: var(--primary); 
             border: 1px solid var(--primary); 
-            padding: 8px 15px; 
+            padding: 6px 16px; 
             cursor: pointer; 
-            border-radius: 4px;
+            border-radius: 9999px;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
-            transition: 0.3s;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: inline-block;
         }
 
         .btn-verify:hover {
             background: var(--primary);
             color: black;
-            box-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 242, 255, 0.4);
         }
 
         .settlement-box { 

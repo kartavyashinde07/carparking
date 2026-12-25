@@ -7,19 +7,16 @@
     <meta name="description" content="N-Park Supreme – Smart parking booking. Find and reserve nearby parking slots instantly.">
     <title>Login | N-PARK SUPREME</title>
 
-    <!-- Inter (body) + Orbitron (logo) — loaded correctly before style.css -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700&display=swap&font-display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body class="index-body">
 
-    <!-- Static full-screen hero background -->
     <div class="hero-bg"></div>
-    <!-- Dark overlay for readability -->
+    
     <div class="hero-overlay"></div>
 
-    <!-- Centered login card -->
     <div class="login-wrapper" id="login-wrapper">
         <div class="login-box">
             <div class="login-header">
@@ -27,25 +24,34 @@
                 <div class="line"></div>
             </div>
 
-            <form method="POST" action="/login">
+            <form method="POST" action="/login" autocomplete="off">
+
+                <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+                    <input type="text" name="username" tabindex="-1" autocomplete="username">
+                    <input type="password" name="password" tabindex="-1" autocomplete="current-password">
+                </div>
 
                 <div class="input-group">
                     <input type="text"
-                           id="username"
-                           name="username"
+                           id="auth_user"
+                           name="auth_user"
                            required
-                           autocomplete="off">
-                    <label for="username">CUSTOMER ID</label>
+                           autocomplete="off"
+                           autocapitalize="none"
+                           spellcheck="false"
+                           data-lpignore="true">
+                    <label for="auth_user">CUSTOMER ID</label>
                     <div class="bar"></div>
                 </div>
 
                 <div class="input-group" style="position:relative;">
                     <input type="password"
-                           id="password"
-                           name="password"
+                           id="auth_pass"
+                           name="auth_pass"
                            required
-                           autocomplete="off">
-                    <label for="password">PASSWORD</label>
+                           autocomplete="new-password"
+                           data-lpignore="true">
+                    <label for="auth_pass">PASSWORD</label>
                     <div class="bar"></div>
                     <span id="toggle-pw"
                           onclick="togglePassword()"
@@ -75,10 +81,25 @@
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
-    <!-- GPS Pre-fetch: silently warm the browser cache on the login page so
-         the dashboard's 3-second high-accuracy request hits the cache instantly. -->
     <script>
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+
+        function clearAdminAutofill() {
+            const u = document.getElementById('auth_user');
+            const p = document.getElementById('auth_pass');
+            if (u && u.value.toLowerCase() === 'admin') {
+                u.value = '';
+                if (p) p.value = '';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
+            clearAdminAutofill();
+            setTimeout(clearAdminAutofill, 50);
+            setTimeout(clearAdminAutofill, 200);
+
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     function () {
@@ -90,6 +111,10 @@
                     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
                 );
             }
+        });
+
+        window.addEventListener('pageshow', function () {
+            clearAdminAutofill();
         });
     </script>
 

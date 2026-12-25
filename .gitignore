@@ -8,29 +8,36 @@ env/
 *.egg-info/
 dist/
 build/
+.pytest_cache/
 
-# Database (never commit production DB)
+# Local database files (this project uses PostgreSQL; never commit DB files)
 *.db
-*.sqlite3
+*.sqlite*
+instance/
 
 # Environment variables (NEVER commit secrets)
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
 
-# VS Code
-.vscode/
-*.code-workspace
-
-# Uploads (user files — too large for git)
+# Runtime uploads (partner photos / verification docs)
 static/uploads/
 
-# Temp / scratch files
+# IDE / editor folders and local tooling
+.vscode/
+.idea/
+.vs/
+*.code-workspace
+pyright_output.json
+
+# Local scratch files
 scratch*.js
 tempCodeRunnerFile.py
-pyright_output.json
-Car-Drift-Animation-Video-Genera.zip
+
+# Logs
+*.log
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini

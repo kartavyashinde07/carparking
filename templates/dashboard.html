@@ -14,7 +14,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
-        /* --- THEME MATCHING --- */
+        
         :root {
             --primary: #00f2ff;
             --accent: #ff0055;
@@ -22,6 +22,13 @@
             --panel: rgba(15, 15, 15, 0.85);
             --text-main: #ffffff;
             --text-muted: #888888;
+        }
+
+        .dark-map-tiles {
+            filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%) !important;
+        }
+        .leaflet-container {
+            background: #121212 !important;
         }
 
         body {
@@ -34,7 +41,6 @@
             overflow-x: hidden;
         }
 
-        /* --- HEADER --- */
         header {
             display: flex;
             justify-content: space-between;
@@ -55,13 +61,19 @@
         .header-links a {
             color: var(--text-main);
             text-decoration: none;
-            border: 1px solid #333;
-            padding: 8px 15px;
-            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 18px;
+            border-radius: 9999px;
             margin-left: 10px;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
-            transition: 0.3s ease;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+        }
+
+        .header-links a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
         }
 
         .header-links .admin-link {
@@ -75,7 +87,6 @@
             color: var(--accent);
         }
 
-        /* --- LAYOUT --- */
         .grid {
             display: grid;
             grid-template-columns: 1fr 2fr;
@@ -114,11 +125,11 @@
 
         .panel {
             background: #1e1e1e;
-            padding: 22px;
-            border-radius: 12px;
+            padding: 24px;
+            border-radius: 22px;
             border: 1px solid rgba(255, 255, 255, 0.07);
             backdrop-filter: blur(8px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         h2 {
@@ -132,16 +143,15 @@
             letter-spacing: 1px;
         }
 
-        /* --- FORMS --- */
         input,
         select {
             width: 100%;
-            padding: 12px 14px;
+            padding: 12px 16px;
             margin: 8px 0 18px 0;
             background: rgba(0, 0, 0, 0.4);
             border: 1px solid #333;
             color: #fff;
-            border-radius: 8px;
+            border-radius: 12px;
             font-family: 'Inter', sans-serif;
             font-size: 0.92rem;
             min-height: 48px;
@@ -161,24 +171,29 @@
             background: transparent;
             color: #00d4e8;
             border: 1px solid #00d4e8;
-            padding: 12px;
+            padding: 12px 24px;
             font-family: 'Inter', sans-serif;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             letter-spacing: 0.5px;
             cursor: pointer;
-            border-radius: 8px;
+            border-radius: 9999px;
             min-height: 48px;
-            transition: 0.2s ease;
+            box-shadow: 0 4px 14px rgba(0, 212, 232, 0.2);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         button:hover {
             background: var(--primary);
             color: #000;
-            box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 242, 255, 0.4);
         }
 
-        /* --- STATS --- */
+        button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
         .stat-box {
             text-align: center;
             margin-top: 20px;
@@ -191,7 +206,6 @@
             color: var(--primary);
         }
 
-        /* --- BOOKING ITEMS --- */
         .booking-item {
             background: rgba(255, 255, 255, 0.02);
             padding: 15px;
@@ -245,13 +259,14 @@
         }
 
         .status-badge {
-            font-size: 0.7rem;
-            padding: 3px 8px;
-            border-radius: 3px;
+            font-size: 0.72rem;
+            padding: 4px 12px;
+            border-radius: 9999px;
             margin-left: 10px;
             text-transform: uppercase;
             font-weight: bold;
             letter-spacing: 1px;
+            display: inline-block;
         }
 
         .status-badge.active {
@@ -282,18 +297,21 @@
             background: transparent;
             color: var(--accent);
             border: 1px solid var(--accent);
-            padding: 8px 15px;
-            font-size: 0.8rem;
+            padding: 8px 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 9999px;
             width: auto;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .end-btn:hover {
             background: var(--accent);
             color: #fff;
-            box-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 0, 85, 0.4);
         }
 
-        /* --- NEW: PAYMENT MODAL CSS --- */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -315,8 +333,10 @@
         .modal-content {
             width: 480px;
             text-align: center;
+            border-radius: 24px;
             animation: popIn 0.3s ease-out forwards;
             display: block !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
         }
 
         @keyframes popIn {
@@ -381,17 +401,15 @@
             display: none !important;
         }
 
-        /* ── MAP: mobile-responsive ── */
         #map {
             width: 100%;
             height: clamp(280px, 50vh, 420px);
             border-radius: 10px;
             z-index: 0;
-            /* Touch scroll must not be blocked on mobile */
+            
             touch-action: pan-x pan-y;
         }
 
-        /* ── YOU-ARE-HERE pulsing ring ── */
         @keyframes pulse-ring {
             0% {
                 transform: scale(1);
@@ -432,7 +450,6 @@
             animation: pulse-ring 1.6s ease-out infinite;
         }
 
-        /* ── Location toast ── */
         #loc-toast {
             position: fixed;
             bottom: 24px;
@@ -657,7 +674,7 @@
                 <h3>SELECT PAYMENT MODE</h3>
                 <p style="color: var(--text-muted); font-size: 1.2rem;">Total Due: <b id="display-amount"
                         style="color: var(--primary); font-size: 2rem;">₹0</b></p>
-                <button class="payment-btn" onclick="initOnlinePayment()">⚡ PAY ONLINE (RAZORPAY)</button>
+                <button class="payment-btn" onclick="initOnlinePayment()">⚡ PAY ONLINE (INSTANT)</button>
                 <button class="payment-btn" onclick="initOfflinePayment()">💵 OFFLINE (PAY AT COUNTER)</button>
                 <button class="end-btn" style="margin-top: 15px; width: 100%; border-color: #555; color: #888;"
                     onclick="document.getElementById('payment-modal').classList.add('hidden')">CANCEL</button>
@@ -719,7 +736,7 @@
     </div>
 
     <script>
-        // ✅ CUSTOM CONFIRMATION UI
+        
         function customConfirm(message) {
             return new Promise((resolve) => {
                 const modal = document.getElementById('custom-confirm-modal');
@@ -738,7 +755,6 @@
             });
         }
 
-        // ✅ SAFE JSON PARSER
         async function safeJson(res) {
             try {
                 const contentType = res.headers.get("content-type");
@@ -753,13 +769,8 @@
             }
         }
 
-        // ══════════════════════════════════════════════════════════
-        // MAP INITIALIZATION  —  Geolocation + Parking Slots
-        // ══════════════════════════════════════════════════════════
-        // ══════════════════════════════════════════════════════════
-        // MAP INITIALIZATION  —  Geolocation + Parking Slots
-        // ══════════════════════════════════════════════════════════
-        const NASHIK = [20.0059, 73.7903]; // fallback
+        
+        const NASHIK = [20.0059, 73.7903]; 
         let map;
 
         function showToast(msg, durationMs = 4000) {
@@ -808,8 +819,8 @@
 
                 marker.on('click', () => {
                     window.selectedLotName = lot.name;
-                    window.selectedLotLat = lot.lat; // REQUIRED FOR NAV
-                    window.selectedLotLng = lot.lng; // REQUIRED FOR NAV
+                    window.selectedLotLat = lot.lat; 
+                    window.selectedLotLng = lot.lng; 
 
                     document.getElementById('selected-slot-id').innerText =
                         lot.name + ' (' + lot.available + ' free)';
@@ -827,27 +838,23 @@
 
         function initMap(lat, lng) {
             map = L.map('map', { tap: false }).setView([lat, lng], 15);
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                attribution: '© OpenStreetMap contributors',
-                subdomains: 'abcd',
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                className: 'dark-map-tiles',
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                 maxZoom: 19
             }).addTo(map);
 
-            // 🎯 NEW: LOCATE ME BUTTON
-            // ── 🎯 "Locate Me" Google Maps Style (bottom-right) ──────────
             const LocateControl = L.Control.extend({
-                options: { position: 'bottomright' }, // FIXED: Position shifted to bottom
+                options: { position: 'bottomright' }, 
                 onAdd: function () {
                     const wrapper = L.DomUtil.create('div');
-                    // Margin-bottom 80px thevlay jyamule khali 'Leaflet' chya navavar he yenar nahi
+                    
                     wrapper.style.cssText = 'margin-bottom: 80px; margin-right: 5px; display: flex; flex-direction: column; align-items: center; gap: 6px;';
 
-                    // 1. "My Location" Label (Button chya var)
                     const label = L.DomUtil.create('div', '', wrapper);
                     label.innerHTML = 'MY LOCATION';
                     label.style.cssText = 'background: rgba(0, 0, 0, 0.85); color: #00f2ff; font-size: 10px; padding: 5px 10px; border-radius: 6px; border: 1px solid #00f2ff; font-family: "Orbitron", sans-serif; white-space: nowrap; font-weight: bold; box-shadow: 0 4px 10px rgba(0,242,255,0.2); pointer-events: none; letter-spacing: 1px;';
 
-                    // 2. 🎯 Circle Button
                     const btn = L.DomUtil.create('button', '', wrapper);
                     btn.title = 'Locate Me';
                     btn.innerHTML = '🎯';
@@ -970,14 +977,12 @@
             }
         }
 
-        // ✅ NEW BOOK SLOT LOGIC (Auto-Nav & Anti-Spam)
         async function initBooking(serviceType) {
             const plate = document.getElementById("plate").value.trim();
             const type = document.getElementById("type").value;
 
             if (!plate) return alert("Vehicle plate is required.");
 
-            // 🛑 FREEZE BUTTONS
             const buttons = document.querySelectorAll('#parking-modal .payment-btn');
             buttons.forEach(btn => {
                 btn.disabled = true;
@@ -995,7 +1000,7 @@
             });
             const data = await safeJson(res);
             if (data && data.success) {
-                // 🗺️ AUTO NAVIGATION OPENING
+                
                 if (window.selectedLotLat && window.selectedLotLng) {
                     const gmapUrl = `https://www.google.com/maps/dir/?api=1&destination=${window.selectedLotLat},${window.selectedLotLng}&travelmode=driving`;
                     window.open(gmapUrl, '_blank');
@@ -1007,7 +1012,6 @@
             }
         }
 
-        // ✅ CANCEL BOOKING LOGIC
         async function cancelBooking(id) {
             const confirmed = await customConfirm("Are you sure you want to cancel this pending booking?");
             if (!confirmed) return;
@@ -1024,7 +1028,6 @@
             }
         }
 
-        // --- PAYMENT SYSTEM LOGIC ---
         let currentAmountToPay = 0;
         let currentBookingId = null;
         let currentVehicleId = null;
@@ -1041,7 +1044,6 @@
             document.getElementById('offline-booking-id').innerText = id;
             document.getElementById('offline-vehicle-plate').innerText = vehicleId || '---';
 
-            // Contact backend to calculate price
             const res = await fetch("/api/get_bill/" + id);
             const data = await safeJson(res);
 
@@ -1057,7 +1059,6 @@
             }
         }
 
-        // ✅ UI NAVIGATOR: Hides all screens, shows the one requested
         function showScreen(screenId) {
             const screens = [
                 'pay-screen-main', 'pay-screen-online',
@@ -1073,46 +1074,26 @@
             if (target) target.classList.remove('hidden');
         }
 
-        // ✅ RAZORPAY ONLINE FLOW
         async function initOnlinePayment() {
+            const displayAmt = document.getElementById('display-amount').innerText;
+            if (!confirm(`Confirm online payment of ${displayAmt}?`)) return;
+
             const res = await fetch("/api/init_online_payment/" + currentBookingId, { method: "POST" });
             const data = await safeJson(res);
-            if (!data || !data.success) return alert("Failed to init payment: " + (data ? data.message : ''));
+            if (!data || !data.success) {
+                return alert("Payment failed: " + (data ? data.message : 'Unknown error'));
+            }
 
-            var options = {
-                "key": data.key,
-                "amount": data.amount * 100,
-                "currency": "INR",
-                "name": "N-PARK SUPREME",
-                "description": "Parking Fee",
-                "order_id": data.order_id,
-                "handler": async function (response) {
-                    const verifyRes = await fetch("/api/verify_payment", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(response)
-                    });
-                    const vData = await safeJson(verifyRes);
-                    if (vData && vData.success) {
-                        generateReceipt("RAZORPAY (ONLINE)");
-                    } else {
-                        alert("Payment verification failed! " + (vData ? vData.message : ''));
-                    }
-                },
-                "theme": { "color": "#00f2ff" }
-            };
-            var rzp1 = new Razorpay(options);
-            rzp1.open();
+            generateReceipt("ONLINE (PAID)");
         }
 
-        // ✅ OFFLINE FLOW WITH TIMER
         async function initOfflinePayment() {
             const res = await fetch("/api/init_offline_payment/" + currentBookingId, { method: "POST" });
             const data = await safeJson(res);
             if (!data || !data.success) return alert("Failed to init offline payment");
 
             showScreen('pay-screen-offline-wait');
-            startOfflineTimer(180); // 3 minutes
+            startOfflineTimer(180); 
 
             clearInterval(pollInterval);
             pollInterval = setInterval(async () => {
@@ -1139,7 +1120,7 @@
 
                 if (--timer < 0) {
                     stopOfflineTimer();
-                    await cancelOfflinePayment(true); // auto cancel
+                    await cancelOfflinePayment(true); 
                 }
             }, 1000);
         }
@@ -1170,7 +1151,6 @@
         }
     </script>
 
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
         function toggleDetails(header) {
             const details = header.nextElementSibling;
@@ -1181,14 +1161,13 @@
             alert("Generating E-Receipt for Booking #" + bookingId);
         }
 
-        // --- ADVANCED 3+5 PAGINATION LOGIC ---
         function initAdvancedPagination(containerId, itemClass, searchInputId) {
             const container = document.getElementById(containerId);
             const searchInput = document.getElementById(searchInputId);
             if (!container) return;
             
             const items = Array.from(container.querySelectorAll(itemClass));
-            // Use variable instead of hardcoding 3
+            
             if (!window.currentVisibleCount) {
                 window.currentVisibleCount = parseInt(sessionStorage.getItem('dashboardVisibleCount') || 3);
             }
@@ -1209,7 +1188,6 @@
                     }
                 });
 
-                // Handle See More button
                 let btn = container.querySelector('.btn-see-more');
                 const shouldShowBtn = !isSearching && visibleCount < items.length;
 
@@ -1240,7 +1218,7 @@
         function toggleDropdown() {
             document.getElementById('profileDropdown').classList.toggle('active');
         }
-        // Close dropdown if clicked outside
+        
         window.addEventListener('click', function (event) {
             if (!event.target.matches('.profile-circle')) {
                 var dropdowns = document.getElementsByClassName("dropdown-menu");
@@ -1277,22 +1255,21 @@
                             stopOfflineTimer();
                             generateReceipt("CASH (OFFLINE)");
                         } else if (stData && stData.status === 'active') {
-                            // Automatically canceled by server/timeout
+                            
                             window.location.reload();
                         }
                     } catch (e) { }
                 }, 3000);
             }
 
-            // ✅ PENDING BOOKING TIMER LOGIC + AUTO-REFRESH ON PARTNER CONFIRM
             if (window.pendingBookingTimers && window.pendingBookingTimers.length > 0) {
-                // Track last-polled time per booking to poll every ~3 s without a separate interval
+                
                 const lastPollTime = {};
 
                 setInterval(async () => {
                     const now = Date.now();
                     for (const b of window.pendingBookingTimers) {
-                        // --- Countdown display ---
+                        
                         if (b.remaining > 0) {
                             b.remaining--;
                             let m = Math.floor(b.remaining / 60);
@@ -1302,31 +1279,29 @@
                                 el.innerText = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
                             }
                         } else if (b.remaining === 0) {
-                            b.remaining = -1; // Fire once
+                            b.remaining = -1; 
                             alert("Pending booking timeout! The booking was cancelled automatically.");
                             window.location.reload();
                             return;
                         }
 
-                        // --- Silent status poll every 3 seconds ---
                         if (!lastPollTime[b.id] || now - lastPollTime[b.id] >= 3000) {
                             lastPollTime[b.id] = now;
                             try {
                                 const stRes = await fetch('/api/booking_status/' + b.id);
                                 if (!stRes.ok) continue;
                                 const stData = await stRes.json();
-                                // Partner confirmed arrival → status flips to 'active'
+                                
                                 if (stData && stData.status === 'active') {
                                     window.location.reload();
                                     return;
                                 }
-                            } catch (e) { /* network hiccup — ignore, retry next tick */ }
+                            } catch (e) {  }
                         }
                     }
                 }, 1000);
             }
 
-            // Init Pagination
             initAdvancedPagination('logs-container', '.log-item', 'user-log-search');
         });
     </script>

@@ -15,7 +15,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
-        /* --- THEME MATCHING (Page Specific Overrides) --- */
+        
         :root {
             --primary: #00f2ff;
             --accent: #ff0055;
@@ -23,6 +23,13 @@
             --panel: rgba(15, 15, 15, 0.85);
             --text-main: #ffffff;
             --text-muted: #888888;
+        }
+
+        .dark-map-tiles {
+            filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%) !important;
+        }
+        .leaflet-container {
+            background: #121212 !important;
         }
 
         body {
@@ -34,7 +41,6 @@
             background-image: radial-gradient(circle at 50% 0%, rgba(0, 242, 255, 0.05) 0%, transparent 50%);
         }
 
-        /* --- HEADER --- */
         header {
             display: flex;
             justify-content: space-between;
@@ -67,19 +73,22 @@
             color: var(--accent);
             text-decoration: none;
             border: 1px solid var(--accent);
-            padding: 8px 20px;
-            border-radius: 4px;
+            padding: 8px 22px;
+            border-radius: 9999px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.9rem;
-            transition: 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: inline-block;
         }
 
         .logout:hover {
-            background: rgba(255, 0, 85, 0.1);
-            box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4);
         }
 
-        /* --- STATS GRID --- */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -90,11 +99,11 @@
         .stat-card {
             background: var(--panel);
             padding: 25px;
-            border-radius: 8px;
+            border-radius: 22px;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
 
         .stat-value {
@@ -112,14 +121,13 @@
             letter-spacing: 1px;
         }
 
-        /* --- TABLES --- */
         .table-container {
             overflow-x: auto;
             background: var(--panel);
-            border-radius: 8px;
+            border-radius: 22px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
 
         table {
@@ -147,13 +155,13 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
-        /* --- BADGES --- */
         .badge {
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
             font-weight: bold;
             letter-spacing: 1px;
+            display: inline-block;
         }
 
         .badge-occupied {
@@ -178,11 +186,10 @@
             color: var(--text-muted);
         }
 
-        /* --- ADD FORM & BUTTONS --- */
         .add-form {
             background: var(--panel);
-            padding: 20px;
-            border-radius: 8px;
+            padding: 22px;
+            border-radius: 22px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             margin-bottom: 30px;
             display: flex;
@@ -195,8 +202,8 @@
             background: rgba(0, 0, 0, 0.5);
             border: 1px solid #444;
             color: #fff;
-            padding: 10px;
-            border-radius: 4px;
+            padding: 10px 16px;
+            border-radius: 12px;
             font-family: 'Rajdhani', sans-serif;
             font-size: 1rem;
         }
@@ -205,54 +212,60 @@
             background: rgba(0, 242, 255, 0.1);
             color: var(--primary);
             border: 1px solid var(--primary);
-            padding: 10px 20px;
+            padding: 10px 24px;
             font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
             cursor: pointer;
-            border-radius: 4px;
-            transition: 0.3s;
+            border-radius: 9999px;
+            transition: all 0.25s ease;
         }
 
         .add-form button:hover {
             background: var(--primary);
             color: black;
-            box-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 242, 255, 0.4);
         }
 
         .btn-block {
             background: rgba(255, 0, 85, 0.1);
             color: var(--accent);
             border: 1px solid var(--accent);
-            padding: 5px 10px;
+            padding: 6px 14px;
             text-decoration: none;
-            border-radius: 4px;
+            border-radius: 9999px;
             font-size: 0.8rem;
-            transition: 0.3s;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: inline-block;
         }
 
         .btn-block:hover {
             background: var(--accent);
             color: white;
-            box-shadow: 0 0 5px rgba(255, 0, 85, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 0, 85, 0.4);
         }
 
         .btn-unblock {
             background: rgba(0, 255, 136, 0.1);
             color: #00ff88;
             border: 1px solid #00ff88;
-            padding: 5px 10px;
+            padding: 6px 14px;
             text-decoration: none;
-            border-radius: 4px;
+            border-radius: 9999px;
             font-size: 0.8rem;
-            transition: 0.3s;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: inline-block;
         }
 
         .btn-unblock:hover {
             background: #00ff88;
             color: black;
-            box-shadow: 0 0 5px rgba(0, 255, 136, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.4);
         }
-
-        /* --- Search UI now handled globally by style.css --- */
 
         .profile-dropdown {
             position: relative;
@@ -329,7 +342,6 @@
             color: var(--accent) !important;
         }
 
-        /* --- PAGINATION STYLES --- */
         .user-row.hidden-row {
             display: none !important;
         }
@@ -354,7 +366,6 @@
             letter-spacing: 1px;
         }
 
-        /* --- FORCE FIX: Search Bar Overlap --- */
         .search-wrapper {
             position: relative;
             display: inline-block;
@@ -425,7 +436,6 @@
             onclick="openParkingModal()">+ ADD PARKING</button>
     </div>
 
-    <!-- Modal for adding parking -->
     <div id="add-parking-modal" class="modal-overlay">
         <div class="modal-content">
             <button class="close-btn" onclick="closeParkingModal()">&times;</button>
@@ -459,7 +469,6 @@
                             <input type="number" name="capacity" placeholder="e.g. 5" required min="1">
                         </div>
 
-                        <!-- Hidden fields populated by Map Click -->
                         <input type="hidden" name="lat" id="form-lat">
                         <input type="hidden" name="lng" id="form-lng">
 
@@ -909,7 +918,7 @@
 </body>
 
 <script>
-    // --- CLEAR STATE ON FRESH NAVIGATION (NOT RELOAD) ---
+    
     if (performance.navigation.type !== performance.navigation.TYPE_RELOAD) {
         Object.keys(sessionStorage).forEach(key => {
             if (key.endsWith('_visibleCount')) sessionStorage.removeItem(key);
@@ -937,7 +946,7 @@
         let table = document.getElementById(tableId);
         let tr = table.getElementsByTagName("tr");
         for (let i = 1; i < tr.length; i++) {
-            let td = tr[i].getElementsByTagName("td")[1]; // Admin tables have Vehicle ID in the 2nd column (index 1)
+            let td = tr[i].getElementsByTagName("td")[1]; 
             if (td) {
                 let txtValue = td.textContent || td.innerText;
                 if (txtValue.toUpperCase().indexOf(filter) > -1) {
@@ -954,7 +963,6 @@
         details.classList.toggle('hidden');
     }
 
-    // Placeholder actions
     function viewCustomerInfo(userId) {
         alert("Fetching Customer Profile for ID: #" + userId);
     }
@@ -962,7 +970,6 @@
         alert("Generating E-Receipt for Booking #" + bookingId);
     }
 
-    // --- ADVANCED 3+5 PAGINATION LOGIC (WITH PERSISTENCE) ---
     function initAdvancedPagination(containerId, itemClass, searchInputId, isTable = false) {
         const container = document.getElementById(containerId);
         const searchInput = document.getElementById(searchInputId);
@@ -986,7 +993,6 @@
                 }
             });
 
-            // Handle See More button
             let btn = container.querySelector('.btn-see-more');
             const shouldShowBtn = !isSearching && visibleCount < items.length;
 
@@ -1019,7 +1025,7 @@
 
         let items;
         if (isTable) {
-            // FIXED: Only select rows that are NOT inside the hidden accordion tbodys
+            
             items = Array.from(container.querySelectorAll('tbody:not([id]) > tr')).filter(tr => !tr.innerText.includes('No '));
         } else {
             items = Array.from(container.querySelectorAll(itemClass));
@@ -1102,15 +1108,14 @@
     function openParkingModal() {
         document.getElementById('add-parking-modal').classList.add('active');
 
-        // Initialize map only when modal is open and map isn't initialized yet
         if (!adminMap) {
-            // Wait slight delay so div is fully rendered
+            
             setTimeout(() => {
-                adminMap = L.map('admin-map').setView([20.0110, 73.7903], 14); // Default Nashik
+                adminMap = L.map('admin-map').setView([20.0110, 73.7903], 14); 
 
-                L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                    attribution: '© OpenStreetMap contributors',
-                    subdomains: 'abcd',
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    className: 'dark-map-tiles',
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                     maxZoom: 19
                 }).addTo(adminMap);
 
@@ -1127,7 +1132,6 @@
 
                     focusMapOn(lat, lng);
 
-                    // Reverse geocoding
                     try {
                         let res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
                         let data = await res.json();
@@ -1196,11 +1200,11 @@
         if (tb.style.display === 'none') {
             tb.style.display = 'table-row-group';
 
-            // Render Leaflet Map dynamically inside the accordion!
             if (!inlineMaps['app-' + appId] && lat && lng) {
                 setTimeout(() => {
                     let m = L.map('inline-map-' + appId).setView([lat, lng], 15);
                     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        className: 'dark-map-tiles',
                         attribution: '&copy; OpenStreetMap'
                     }).addTo(m);
                     L.marker([lat, lng]).addTo(m);
@@ -1225,6 +1229,7 @@
                 setTimeout(() => {
                     let m = L.map('group-map-' + groupId).setView([lat, lng], 15);
                     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        className: 'dark-map-tiles',
                         attribution: '&copy; OpenStreetMap'
                     }).addTo(m);
                     L.marker([lat, lng]).addTo(m);
@@ -1236,19 +1241,15 @@
         }
     }
 
-    // --- FIXED: SMART AUTO-REFRESH (10S) WITH PERSISTENCE CHECK ---
     setInterval(function () {
         const focusedElement = document.activeElement;
         const isUserTyping = focusedElement && (focusedElement.tagName === 'INPUT' || focusedElement.tagName === 'TEXTAREA');
         const hasSearchText = Array.from(document.querySelectorAll('.cyber-search, .section-search')).some(input => input.value.trim() !== "");
 
-        // Check if the modal is open
         const isModalOpen = document.getElementById('add-parking-modal').classList.contains('active');
 
-        // Check if any accordion row is expanded (display: table-row-group)
         const isAccordionOpen = Array.from(document.querySelectorAll('tbody[id^="app-"], tbody[id^="slots-"]')).some(tbody => tbody.style.display === 'table-row-group');
 
-        // NEW: Check if any list is expanded beyond its default state
         const isListExpanded = Object.keys(sessionStorage).some(key => key.endsWith('_visibleCount') && parseInt(sessionStorage.getItem(key)) > 5);
 
         if (!isUserTyping && !hasSearchText && !isModalOpen && !isAccordionOpen && !isListExpanded) {

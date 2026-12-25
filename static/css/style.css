@@ -1,45 +1,33 @@
-/* ============================================================
-   GOOGLE FONTS
-   ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700&display=swap');
 
-/* ============================================================
-   DESIGN TOKENS
-   ============================================================ */
 :root {
-    /* Backgrounds */
+    
     --bg:           #0a0a0a;
     --surface:      #1e1e1e;
     --surface-2:    #242424;
     --surface-3:    #2a2a2a;
     --panel-bg:     #1e1e1e;
 
-    /* Accent */
     --primary:      #00d4e8;
     --primary-dark: #009db0;
     --accent:       #ff2d6b;
 
-    /* Text */
     --text-main:    #ffffff;
     --text-muted:   #a0a0a0;
     --text-dim:     #555555;
 
-    /* Borders */
     --border:       #333333;
     --border-focus: #00d4e8;
 
-    /* Radius */
-    --radius:       12px;
-    --radius-sm:    8px;
+    --radius:       22px;
+    --radius-sm:    14px;
+    --radius-pill:  9999px;
 
-    /* Shadow */
-    --shadow:       0 4px 6px rgba(0, 0, 0, 0.3);
-    --shadow-md:    0 8px 16px rgba(0, 0, 0, 0.4);
+    --shadow:       0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-md:    0 16px 36px rgba(0, 0, 0, 0.45);
+    --shadow-pill:  0 4px 16px rgba(0, 212, 232, 0.25);
 }
 
-/* ============================================================
-   RESET & BASE
-   ============================================================ */
 *,
 *::before,
 *::after {
@@ -61,12 +49,9 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    /* No background gradients or sci-fi images globally */
+    
 }
 
-/* ============================================================
-   INDEX PAGE — STATIC HERO
-   ============================================================ */
 body.index-body {
     min-height: 100vh;
     display: flex;
@@ -95,9 +80,6 @@ body.index-body {
     z-index: 1;
 }
 
-/* ============================================================
-   LOGIN WRAPPER & BOX
-   ============================================================ */
 .login-wrapper {
     position: relative;
     z-index: 100;
@@ -114,7 +96,7 @@ body.index-body {
     -webkit-backdrop-filter: blur(16px);
     padding: 40px;
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     width: 100%;
 }
 
@@ -125,7 +107,7 @@ body.index-body {
     text-align: center;
     font-size: 1.2rem;
     letter-spacing: 2px;
-    /* No text-shadow glow */
+    
 }
 
 .login-header .line {
@@ -136,15 +118,11 @@ body.index-body {
     border-radius: 2px;
 }
 
-/* ============================================================
-   FLOATING LABEL INPUTS (login page)
-   ============================================================ */
 .input-group {
     position: relative;
     margin-bottom: 32px;
 }
 
-/* Override global input rule — keep login fields as underline-only */
 .login-box .input-group input,
 .login-box .input-group input:focus {
     width: 100%;
@@ -167,7 +145,6 @@ body.index-body {
     border-bottom-color: var(--primary) !important;
 }
 
-/* Label sits vertically centred inside the field when idle */
 .input-group label {
     position: absolute;
     top: 50%;
@@ -180,7 +157,6 @@ body.index-body {
     letter-spacing: 0.5px;
 }
 
-/* Label floats above the line when focused or filled */
 .input-group input:focus ~ label,
 .input-group input:valid ~ label {
     top: 0;
@@ -229,27 +205,25 @@ body.index-body {
     color: var(--primary);
 }
 
-/* ============================================================
-   LOGIN SUBMIT BUTTON
-   ============================================================ */
 .login-btn {
     width: 100%;
-    min-height: 50px;
-    padding: 14px;
+    min-height: 52px;
+    padding: 14px 28px;
     background: var(--primary);
     border: none;
     color: #000;
     font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    margin-top: 8px;
-    border-radius: var(--radius-sm);
-    transition: background 0.2s, transform 0.15s;
+    margin-top: 12px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 16px rgba(0, 212, 232, 0.3);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .login-btn span {
@@ -257,24 +231,21 @@ body.index-body {
     z-index: 2;
 }
 
-/* Remove the old sliding .btn-bg — solid fill is cleaner */
 .login-btn .btn-bg {
     display: none;
 }
 
 .login-btn:hover {
     background: var(--primary-dark);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 212, 232, 0.45);
     color: #000;
 }
 
 .login-btn:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.98);
 }
 
-/* ============================================================
-   AUTH LINKS  (register / partner)
-   ============================================================ */
 .auth-links {
     display: flex;
     justify-content: center;
@@ -288,12 +259,18 @@ body.index-body {
 .auth-links a {
     color: var(--primary);
     text-decoration: none;
-    font-weight: 500;
-    transition: opacity 0.2s;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s ease;
 }
 
 .auth-links a:hover {
-    opacity: 0.8;
+    background: rgba(0, 212, 232, 0.1);
+    border-color: var(--primary);
+    transform: translateY(-1px);
 }
 
 .auth-links a.partner-link {
@@ -304,9 +281,6 @@ body.index-body {
     color: var(--text-dim);
 }
 
-/* ============================================================
-   ERROR MESSAGES
-   ============================================================ */
 .error-msg {
     margin-top: 16px;
     color: var(--accent);
@@ -318,9 +292,6 @@ body.index-body {
     border-radius: var(--radius-sm);
 }
 
-/* ============================================================
-   PANEL / CARD  (shared across dashboards)
-   ============================================================ */
 .panel {
     background: var(--surface);
     padding: 22px;
@@ -330,7 +301,6 @@ body.index-body {
     margin-bottom: 24px;
 }
 
-/* ── Section titles ── */
 .section-title {
     font-family: 'Orbitron', sans-serif;
     font-size: 0.82rem;
@@ -340,10 +310,9 @@ body.index-body {
     margin: 0 0 16px 0;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
-    /* No neon text-shadow */
+    
 }
 
-/* ── Section header (heading + search bar stacked) ── */
 .section-header {
     display: flex;
     flex-direction: column;
@@ -355,9 +324,6 @@ body.index-body {
     margin: 0;
 }
 
-/* ============================================================
-   DATA CARDS  (replaces <table> rows)
-   ============================================================ */
 .data-card-list {
     display: flex;
     flex-direction: column;
@@ -416,7 +382,6 @@ body.index-body {
     flex-wrap: wrap;
 }
 
-/* Left-border tints for status cards */
 .data-card.card-pending {
     border-left: 3px solid #ffcc00;
 }
@@ -425,9 +390,6 @@ body.index-body {
     border-left: 3px solid var(--accent);
 }
 
-/* ============================================================
-   SEARCH BAR & WRAPPER
-   ============================================================ */
 .search-wrapper {
     position: relative;
     display: inline-flex;
@@ -438,7 +400,7 @@ body.index-body {
 .search-bar,
 .cyber-search {
     width: 100%;
-    padding: 11px 16px 11px 35px !important; /* Force padding for icon */
+    padding: 11px 16px 11px 35px !important; 
     background: var(--surface-3);
     border: 1px solid var(--border);
     color: var(--text-main);
@@ -473,9 +435,6 @@ body.index-body {
     line-height: 1;
 }
 
-/* ============================================================
-   UNIVERSAL FORM INPUTS & SELECTS  (dashboard / modals)
-   ============================================================ */
 input:not([type="hidden"]):not([type="file"]),
 select,
 textarea {
@@ -492,7 +451,7 @@ textarea {
     box-sizing: border-box;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
-    /* No glowing border by default */
+    
 }
 
 input:focus,
@@ -535,7 +494,6 @@ input[type="file"]::file-selector-button:hover {
     background: var(--surface-3);
 }
 
-/* form-group label (modal forms) */
 .form-group {
     margin-bottom: 18px;
 }
@@ -550,80 +508,94 @@ input[type="file"]::file-selector-button:hover {
     text-transform: uppercase;
 }
 
-/* ============================================================
-   BUTTONS  (solid fills — no glowing borders)
-   ============================================================ */
 button {
     min-height: 48px;
-    padding: 11px 18px;
-    border-radius: var(--radius-sm);
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
     font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.5px;
     cursor: pointer;
     border: none;
-    transition: background 0.2s, transform 0.15s;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     width: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: translateY(0) scale(0.98);
 }
 
-/* Primary — solid cyan fill */
 .btn-primary {
     background: var(--primary);
     color: #000;
     border: none;
+    border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0, 212, 232, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-primary:hover:not(:disabled) {
     background: var(--primary-dark);
-    /* No box-shadow glow */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 212, 232, 0.45);
 }
 
 .btn-primary:disabled {
     background: var(--surface-3);
     color: var(--text-dim);
     cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
 }
 
-/* Success — solid green fill */
 .btn-success {
     background: #00c96e;
     color: #000;
     border: none;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 16px rgba(0, 201, 110, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-success:hover {
-    background: #00a85c;
+    background: #00b362;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 201, 110, 0.45);
 }
 
-/* Danger — solid red fill */
 .btn-danger,
 .end-btn {
     background: var(--accent);
     color: #fff;
     border: none;
+    border-radius: var(--radius-pill);
     width: auto;
-    padding: 8px 16px;
-    min-height: 40px;
-    font-size: 0.8rem;
+    padding: 10px 22px;
+    min-height: 42px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(255, 45, 107, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-danger:hover,
 .end-btn:hover {
-    background: #cc1f55;
+    background: #e61956;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 45, 107, 0.45);
 }
 
-/* ============================================================
-   MODAL OVERLAY & CONTENT
-   ============================================================ */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -659,7 +631,7 @@ button:active {
     gap: 24px;
     position: relative;
     animation: popIn 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    /* No neon outline box-shadow */
+    
 }
 
 @keyframes popIn {
@@ -703,7 +675,6 @@ button:active {
     flex-direction: column;
 }
 
-/* Payment modal screens */
 .payment-btn {
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -736,9 +707,6 @@ button:active {
     border-radius: var(--radius-sm);
 }
 
-/* ============================================================
-   STATUS BADGES
-   ============================================================ */
 .badge {
     padding: 3px 10px;
     border-radius: 6px;
@@ -768,7 +736,6 @@ button:active {
     border: 1px solid #ffcc00;
 }
 
-/* Status badges used on booking items */
 .status-badge {
     font-size: 0.7rem;
     padding: 3px 8px;
@@ -803,9 +770,6 @@ button:active {
     border: 1px solid var(--accent);
 }
 
-/* ============================================================
-   MAP
-   ============================================================ */
 #map,
 #partner-map {
     width: 100%;
@@ -814,12 +778,9 @@ button:active {
     z-index: 0;
     touch-action: pan-x pan-y;
     border: 1px solid var(--border);
-    /* No neon box-shadow */
+    
 }
 
-/* ============================================================
-   PULSING "YOU ARE HERE" MARKER
-   ============================================================ */
 @keyframes pulse-ring {
     0%   { transform: scale(1);   opacity: 0.8; }
     70%  { transform: scale(2.4); opacity: 0;   }
@@ -848,9 +809,6 @@ button:active {
     animation: pulse-ring 1.6s ease-out infinite;
 }
 
-/* ============================================================
-   LOCATION TOAST
-   ============================================================ */
 #loc-toast {
     position: fixed;
     bottom: 24px;
@@ -875,9 +833,6 @@ button:active {
     opacity: 1;
 }
 
-/* ============================================================
-   PARTNER REVENUE STAT GRID
-   ============================================================ */
 .partner-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -892,7 +847,7 @@ button:active {
     border-radius: var(--radius);
     text-align: center;
     box-shadow: var(--shadow);
-    /* No neon border or glow */
+    
 }
 
 .stat-label {
@@ -908,15 +863,12 @@ button:active {
     font-size: 2rem;
     color: var(--primary);
     margin: 10px 0 4px;
-    /* No text-shadow glow */
+    
 }
 
 .cash-color   { color: #ffcc00 !important; }
 .online-color { color: #00c96e !important; }
 
-/* ============================================================
-   LIVE INDICATOR
-   ============================================================ */
 .live-indicator {
     height: 9px;
     width: 9px;
@@ -932,38 +884,11 @@ button:active {
     50%       { opacity: 0.2; }
 }
 
-/* ============================================================
-   SLOT BOXES
-   ============================================================ */
-.slot-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 14px;
-}
-
-.slot-box {
-    padding: 14px;
-    text-align: center;
-    border-radius: var(--radius-sm);
-    transition: transform 0.18s;
-    box-shadow: var(--shadow);
-}
-
-.slot-box:hover { transform: translateY(-2px); }
-
 .occupied {
     border: 1px solid rgba(255, 45, 107, 0.4);
     background: rgba(255, 45, 107, 0.07);
 }
 
-.vacant {
-    border: 1px solid rgba(0, 212, 232, 0.3);
-    background: rgba(0, 212, 232, 0.05);
-}
-
-/* ============================================================
-   PROFILE DROPDOWN
-   ============================================================ */
 .profile-dropdown {
     position: relative;
     display: inline-block;
@@ -985,7 +910,7 @@ button:active {
     cursor: pointer;
     transition: background 0.2s, transform 0.18s;
     user-select: none;
-    /* No glowing box-shadow */
+    
 }
 
 .profile-circle:hover {
@@ -1074,9 +999,6 @@ button:active {
     background: rgba(255, 45, 107, 0.07) !important;
 }
 
-/* ============================================================
-   BOOKING ITEMS  (customer dashboard)
-   ============================================================ */
 .booking-item {
     background: var(--surface-2);
     padding: 15px;
@@ -1085,7 +1007,7 @@ button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-radius: var(--radius-sm);
     transition: background 0.18s;
 }
 
@@ -1115,16 +1037,10 @@ button:active {
     display: inline-block;
 }
 
-/* ============================================================
-   LEAFLET — hide routing container
-   ============================================================ */
 .leaflet-routing-container {
     display: none !important;
 }
 
-/* ============================================================
-   MOBILE — max-width: 768px
-   ============================================================ */
 @media (max-width: 768px) {
 
     body {
@@ -1132,7 +1048,6 @@ button:active {
         font-size: 14px;
     }
 
-    /* Index: allow vertical scroll if card is taller than viewport */
     body.index-body {
         height: auto;
         min-height: 100vh;
@@ -1157,7 +1072,6 @@ button:active {
         padding: 28px 18px;
     }
 
-    /* Full-width stacked form */
     form { display: flex; flex-direction: column; gap: 6px; }
     .input-group { width: 100%; margin-bottom: 28px; }
     .input-group input { min-height: 48px; }
@@ -1166,32 +1080,26 @@ button:active {
     .auth-links { flex-direction: column; gap: 10px; text-align: center; }
     .auth-sep   { display: none; }
 
-    /* Partner grid stacks */
     .partner-grid { grid-template-columns: 1fr; padding: 16px; }
 
-    /* Section header stacks */
     .section-header { flex-direction: column; gap: 10px; }
     .search-bar     { width: 100%; }
 
-    /* Data cards — full-width actions */
     .data-card .dc-actions button,
     .data-card .dc-actions a {
         width: 100%;
         min-height: 48px;
     }
 
-    /* Modals stack vertically */
     .modal-body    { flex-direction: column; }
     .modal-content { flex-direction: column; padding: 20px 16px; gap: 14px; }
 
-    /* Universal inputs */
     input:not([type="hidden"]):not([type="file"]),
     select,
     textarea { min-height: 50px; }
 
     button { min-height: 50px; }
 
-    /* Booking item stacks */
     .booking-item {
         flex-direction: column;
         align-items: flex-start;
@@ -1214,20 +1122,15 @@ button:active {
         box-sizing: border-box;
     }
 
-    /* Map height on mobile */
     #map,
     #partner-map {
         height: 50vmax;
         max-height: 340px;
     }
 
-    /* Dropdown fills most of screen width */
     .dropdown-menu { width: 88vw; right: 0; left: auto; }
 }
 
-/* ============================================================
-   PAGINATION BUTTONS
-   ============================================================ */
 .btn-see-more {
     display: block;
     width: fit-content;
@@ -1235,24 +1138,23 @@ button:active {
     background: transparent;
     border: 1px solid var(--primary);
     color: var(--primary);
-    padding: 8px 24px;
+    padding: 10px 28px;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.3s ease;
+    border-radius: var(--radius-pill);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     letter-spacing: 1px;
+    font-weight: 600;
 }
 
 .btn-see-more:hover {
     background: var(--primary);
     color: #000;
-    box-shadow: 0 0 15px rgba(0, 212, 232, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 212, 232, 0.45);
 }
 
-/* ============================================================
-   ACCORDION LOGS & SEARCH
-   ============================================================ */
 .log-item {
     transition: all 0.3s ease;
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -1310,4 +1212,22 @@ button:active {
     border-color: var(--primary);
     background: rgba(0, 212, 232, 0.05);
     box-shadow: 0 0 10px rgba(0, 212, 232, 0.2);
+}
+
+.dark-map-tiles {
+    filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%) !important;
+}
+
+.leaflet-container {
+    background: #121212 !important;
+}
+
+.leaflet-control-attribution {
+    background: rgba(0, 0, 0, 0.75) !important;
+    color: #888888 !important;
+    border-radius: 4px !important;
+}
+
+.leaflet-control-attribution a {
+    color: #00d4e8 !important;
 }
