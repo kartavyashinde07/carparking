@@ -1,0 +1,10 @@
+# Keep GitHub's language statistics focused on the backend source (Python),
+# not on Jinja templates, front-end assets, docs, or helper files.
+templates/** linguist-vendored
+static/assets/** linguist-vendored
+static/css/** linguist-vendored
+static/js/** linguist-vendored
+docs/** linguist-documentation
+*.md linguist-documentation
+LICENSE linguist-documentation
+Procfile linguist-vendored
